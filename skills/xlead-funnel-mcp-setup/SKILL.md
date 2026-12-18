@@ -8,9 +8,29 @@ description: >-
 
 # X Lead Funnel MCP — setup
 
+## Obtain `x-api-key` (apply — not self-issued)
+
+Keys are approved by X Lead ops after a dashboard application.
+
+### Production
+
+1. Open [https://dashboard.xleadfunnel.com/sms](https://dashboard.xleadfunnel.com/sms)
+2. Click **申請 API Key / 測試點數**
+3. Complete the form and submit
+4. Wait for the **approval email** with your API key (and test points if granted)
+5. Set the key on MCP as header **`x-api-key`** (never commit to git)
+
+### Development
+
+Same flow on the dev customer dashboard:
+
+1. Open [https://crm-dev2.clickcola.com/sms](https://crm-dev2.clickcola.com/sms)
+2. Click **申請 API Key / 測試點數** → submit → wait for approval email
+3. Use that key with **`xlead-funnel-wawk-dev`** (`https://mcp-dev2.clickcola.com/mcp`)
+
 ## Prerequisites
 
-1. An **X Lead Funnel account** with a **Connect API key** (`x-api-key`).
+1. An **approved Connect API key** (`x-api-key`) from the steps above.
 2. Network access to **`https://mcp.xleadfunnel.com/mcp`** (production MCP). Marketplace users need a **public** MCP endpoint; IP-restricted deployments require separate onboarding.
 3. Cursor **Reload Window** after changing MCP config.
 
@@ -52,7 +72,7 @@ Reload Cursor, open MCP settings, and ensure the plugin server is enabled. If th
 
 | Symptom | Fix |
 |---------|-----|
-| Missing `x-api-key` | Set Connect API key on MCP HTTP headers |
+| Missing `x-api-key` | Apply via dashboard SMS page (see **Obtain x-api-key**); then set MCP HTTP header |
 | `Cannot POST /v1/sms/send` | Set `x-xlead-connect-api` to Connect host, not Main |
 | Connection timeout / 403 | MCP host may be IP-restricted; use approved egress or public MCP ingress |
 | Tools not listed | Reload Window; confirm plugin symlink or Marketplace install |

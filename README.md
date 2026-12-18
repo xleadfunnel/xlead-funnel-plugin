@@ -21,7 +21,12 @@ mkdir -p ~/.cursor/plugins/local
 ln -sfn "$(pwd)" ~/.cursor/plugins/local/xlead-funnel
 ```
 
-Reload Cursor. Add your Connect **`x-api-key`** per `skills/xlead-funnel-mcp-setup/SKILL.md` (user MCP override or Marketplace setup when available).
+Reload Cursor. Obtain **`x-api-key`** by applying on the dashboard SMS page (**申請 API Key / 測試點數** → approval email), then set it on MCP per `skills/xlead-funnel-mcp-setup/SKILL.md`.
+
+| Environment | Apply for key |
+|-------------|----------------|
+| Production | [dashboard.xleadfunnel.com/sms](https://dashboard.xleadfunnel.com/sms) |
+| Development | [crm-dev2.clickcola.com/sms](https://crm-dev2.clickcola.com/sms) |
 
 ## Git remotes (maintainers)
 
@@ -53,7 +58,7 @@ The same `id_rsa.pub` must be registered on the GitHub account that owns **xlead
 | Canonical repo `xleadfunnel/xlead-funnel-plugin` | Done |
 | MIT `LICENSE` + logo | Done |
 | **GitHub repo visibility = Public** | **You** — required for public listing |
-| **`x-api-key` via plugin setup / user MCP** | **Pending** — partner field or documented override |
+| **`x-api-key` user docs** | Done — dashboard apply flow in README + setup skill; Marketplace setup field still **pending** (partner) |
 | **MCP ingress not IP-locked** (`mcp.xleadfunnel.com`) | **Infra** — nginx allowlist blocks arbitrary Cursor/Grok egress |
 | Cursor **plugins / partner** submission | **You** — affiliation / review |
 | Retire `confettidc/xlead-funnel-cursor-plugin` | Done (archived) |
