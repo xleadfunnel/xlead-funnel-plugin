@@ -26,6 +26,19 @@ Reload Cursor. Obtain **`x-api-key`** by applying on the dashboard SMS page (**�
 | Apply for `x-api-key` | [dashboard.xleadfunnel.com/sms](https://dashboard.xleadfunnel.com/sms) (**申請 API Key / 測試點數**) |
 | Dev MCP repo / workspace | `mcp-server-xlead-funnel-dev` / `mcp-server-xlead-funnel-dev-local` → `mcp-dev2.clickcola.com` |
 
+### Cursor MCP (recommended for prod)
+
+Use **user** `~/.cursor/mcp.json` entry **`xlead-funnel-wawk-prod`** (`mcp-remote` + `XLEAD_MCP_API_KEY` + Main/Connect headers). See `mcp.remote.example.json`.
+
+If you also open **`mcp-server-xlead-funnel-prod`**, Cursor may show **two** servers named `xlead-funnel-wawk-prod` (global vs workspace). Enable **only the global** row with your key; leave the workspace row **disabled** (workspace `.cursor/mcp.json` keeps an empty key placeholder on purpose).
+
+**Smoke test** (after Reload Window):
+
+1. MCP **`account_info`** — expect your account (e.g. trial **X Lead Demo**).
+2. Optional **`sms_send`** — HK needs a registered **sender** on that account (e.g. **`XLeadDemo`** for Demo); dev tests often use skill defaults `852` / `62859697` and sender **`dummy`** on `mcp-dev2`.
+
+Daily engineering on bootstrap/WASM still uses **`xlead-funnel-wawk-dev`** in `~/.cursor/mcp.json`, not the Marketplace plugin id **`xlead-funnel`**.
+
 ## Git remotes (maintainers)
 
 **HTTPS** (uses `gh` credential helper):
@@ -63,8 +76,14 @@ The same `id_rsa.pub` must be registered on the GitHub account that owns **xlead
 | Plugin local verify loop (Plugins + MCP + `account_info`) | Documented in setup skill |
 | Workspace `mcp.cursor.example.json` (prod/dev server repos) | Done |
 | Terms + privacy URLs in manifest | Done (`0.1.1`) |
+| Prod MCP smoke test (`account_info` + Connect SMS) | Done internally (X Lead Demo) |
+| Cursor **plugin** `xlead-funnel` end-to-end | Optional — global `xlead-funnel-wawk-prod` is enough for prod MCP |
 
 ## Changelog
+
+### 0.1.2 (unreleased)
+
+- README: global vs workspace duplicate MCP, prod smoke test, Demo sender note
 
 ### 0.1.1
 

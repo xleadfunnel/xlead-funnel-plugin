@@ -68,7 +68,7 @@ ln -sfn "$PWD" ~/.cursor/plugins/local/xlead-funnel
 
 1. **Cursor Settings → Plugins** → enable **X Lead Funnel** (local `0.1.x`).
 2. **Reload Window** (required after symlink or manifest change).
-3. **Cursor Settings → MCP** → enable server **`xlead-funnel`** (plugin) **or** **`xlead-funnel-wawk-prod`** (global `~/.cursor/mcp.json` — OK for prod daily use).
+3. **Cursor Settings → MCP** → enable **`xlead-funnel-wawk-prod`** in **user** `~/.cursor/mcp.json` (recommended). If the workspace also defines prod MCP, **disable** the row tagged with `mcp-server-xlead-funnel-prod` to avoid an empty key. Plugin server **`xlead-funnel`** is optional until Marketplace install.
 4. Set **`x-api-key`** (and Main/Connect headers for plugin HTTP mode):
    - Plugin path: copy `mcp.local.example.json` fields into MCP header overrides for **`xlead-funnel`**.
    - Prod workspace: copy `mcp-server-xlead-funnel-prod/mcp.cursor.example.json` → `.cursor/mcp.json` and set `XLEAD_MCP_API_KEY` locally (never commit).
