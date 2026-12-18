@@ -64,12 +64,30 @@ mkdir -p ~/.cursor/plugins/local
 ln -sfn "$PWD" ~/.cursor/plugins/local/xlead-funnel
 ```
 
-Reload Cursor, open MCP settings, and ensure the plugin server is enabled. If the shipped `mcp.json` cannot store your key, add an override in **user** `~/.cursor/mcp.json` for the same URL and headers (see `mcp.local.example.json`).
+### Verification loop (step-by-step)
+
+1. **Cursor Settings → Plugins** → enable **X Lead Funnel** (local `0.1.x`).
+2. **Reload Window** (required after symlink or manifest change).
+3. **Cursor Settings → MCP** → enable server **`xlead-funnel`** (plugin) **or** **`xlead-funnel-wawk-prod`** (global `~/.cursor/mcp.json` — OK for prod daily use).
+4. Set **`x-api-key`** (and Main/Connect headers for plugin HTTP mode):
+   - Plugin path: copy `mcp.local.example.json` fields into MCP header overrides for **`xlead-funnel`**.
+   - Prod workspace: copy `mcp-server-xlead-funnel-prod/mcp.cursor.example.json` → `.cursor/mcp.json` and set `XLEAD_MCP_API_KEY` locally (never commit).
+   - Dev workspace (`mcp-server-xlead-funnel-dev-local`): copy `mcp-server-xlead-funnel-dev/mcp.cursor.example.json` → `.cursor/mcp.json` with your approved key.
+5. In agent chat: `GetDynamicTools` on namespace `user-xlead-funnel` or `user-xlead-funnel-wawk-prod` / `user-xlead-funnel-wawk-dev`.
+6. Call **`account_info`**; expect account JSON, not `Missing required x-api-key` or `403`.
+
+Private GitHub repo is fine for local plugin; **public repo** is only needed for Marketplace install from GitHub.
 
 ## Verify
 
 1. `GetDynamicTools` on namespace that exposes `xlead-funnel` tools (e.g. `leads_list`, `account_info`).
 2. Call `account_info` with no args; expect account JSON, not `Missing required x-api-key`.
+
+## Privacy and legal
+
+- [Terms of Service](https://xleadfunnel.com/terms-of-service)
+- [Privacy Policy](https://xleadfunnel.com/privacy-policy)
+- MCP calls go to X Lead Funnel APIs using the user's **`x-api-key`**; keys and Cursor config stay on the user's machine unless they opt into cloud features that send data elsewhere.
 
 ## Errors
 

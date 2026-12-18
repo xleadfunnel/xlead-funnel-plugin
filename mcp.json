@@ -5,7 +5,7 @@
 			"url": "https://mcp.xleadfunnel.com/mcp",
 			"headers": {
 				"X-Source": "xlead-funnel-plugin",
-				"X-Plugin-Version": "0.1.0",
+				"X-Plugin-Version": "0.1.1",
 				"x-xlead-main-api": "https://api.main.xleadfunnel.com",
 				"x-xlead-connect-api": "https://api.connect.xleadfunnel.com"
 			}

@@ -60,6 +60,31 @@ The same `id_rsa.pub` must be registered on the GitHub account that owns **xlead
 | **MCP ingress not IP-locked** (`mcp.xleadfunnel.com`) | **Infra** — nginx allowlist blocks arbitrary Cursor/Grok egress |
 | Cursor **plugins / partner** submission | **You** — affiliation / review |
 | Retire `confettidc/xlead-funnel-cursor-plugin` | Done (archived) |
+| Plugin local verify loop (Plugins + MCP + `account_info`) | Documented in setup skill |
+| Workspace `mcp.cursor.example.json` (prod/dev server repos) | Done |
+| Terms + privacy URLs in manifest | Done (`0.1.1`) |
+
+## Changelog
+
+### 0.1.1
+
+- Terms: [xleadfunnel.com/terms-of-service](https://xleadfunnel.com/terms-of-service)
+- Privacy: [xleadfunnel.com/privacy-policy](https://xleadfunnel.com/privacy-policy)
+- Dashboard **申請 API Key / 測試點數** flow documented; dev MCP tied to `mcp-server-xlead-funnel-dev-local`
+- Plugin verification checklist in setup skill; workspace MCP examples in prod/dev server repos
+
+### 0.1.0
+
+- Initial plugin manifest, `mcp.json`, skills, logo, MIT license
+
+## Privacy and terms
+
+| Document | URL |
+|----------|-----|
+| Terms of Service | https://xleadfunnel.com/terms-of-service |
+| Privacy Policy | https://xleadfunnel.com/privacy-policy |
+
+This plugin connects Cursor/Grok to X Lead Funnel **MCP** and **Connect API**. Your **Connect API key** is configured in Cursor (headers or env); do not commit it. Account and CRM data are processed per X Lead Funnel's terms and privacy policy.
 
 ## License
 

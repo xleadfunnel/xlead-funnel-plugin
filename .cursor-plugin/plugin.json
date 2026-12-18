@@ -1,13 +1,15 @@
 {
 	"name": "xlead-funnel",
 	"displayName": "X Lead Funnel",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Connect Cursor and Grok to X Lead Funnel CRM, lead forms, SMS/MMS/email, audiences, and campaigns through the X Lead Funnel MCP server (Connect API).",
 	"author": {
 		"name": "X Lead Funnel",
 		"url": "https://www.xleadfunnel.com"
 	},
 	"homepage": "https://www.xleadfunnel.com",
+	"termsOfServiceUrl": "https://xleadfunnel.com/terms-of-service",
+	"privacyPolicyUrl": "https://xleadfunnel.com/privacy-policy",
 	"repository": "https://github.com/xleadfunnel/xlead-funnel-plugin",
 	"license": "MIT",
 	"keywords": [
