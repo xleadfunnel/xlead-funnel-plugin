@@ -23,10 +23,8 @@ ln -sfn "$(pwd)" ~/.cursor/plugins/local/xlead-funnel
 
 Reload Cursor. Obtain **`x-api-key`** by applying on the dashboard SMS page (**申請 API Key / 測試點數** → approval email), then set it on MCP per `skills/xlead-funnel-mcp-setup/SKILL.md`.
 
-| Environment | Apply for key |
-|-------------|----------------|
-| Production | [dashboard.xleadfunnel.com/sms](https://dashboard.xleadfunnel.com/sms) |
-| Development | [crm-dev2.clickcola.com/sms](https://crm-dev2.clickcola.com/sms) |
+| Apply for `x-api-key` | [dashboard.xleadfunnel.com/sms](https://dashboard.xleadfunnel.com/sms) (**申請 API Key / 測試點數**) |
+| Dev MCP repo / workspace | `mcp-server-xlead-funnel-dev` / `mcp-server-xlead-funnel-dev-local` → `mcp-dev2.clickcola.com` |
 
 ## Git remotes (maintainers)
 

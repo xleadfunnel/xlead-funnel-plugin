@@ -20,13 +20,16 @@ Keys are approved by X Lead ops after a dashboard application.
 4. Wait for the **approval email** with your API key (and test points if granted)
 5. Set the key on MCP as header **`x-api-key`** (never commit to git)
 
-### Development
+### Development MCP (`mcp-server-xlead-funnel-dev`)
 
-Same flow on the dev customer dashboard:
+Use the **same approved key** from the production apply flow above.
 
-1. Open [https://crm-dev2.clickcola.com/sms](https://crm-dev2.clickcola.com/sms)
-2. Click **申請 API Key / 測試點數** → submit → wait for approval email
-3. Use that key with **`xlead-funnel-wawk-dev`** (`https://mcp-dev2.clickcola.com/mcp`)
+| Item | Dev |
+|------|-----|
+| **Repo / workspace** | `mcp-server-xlead-funnel-dev` (Cursor: `mcp-server-xlead-funnel-dev-local`) |
+| **Mutagen session** | `mcp-server-xlead-funnel-dev` → inhouse-dev |
+| **MCP URL** | `https://mcp-dev2.clickcola.com/mcp` |
+| **Cursor MCP server** | `xlead-funnel-wawk-dev` in `~/.cursor/mcp.json` |
 
 ## Prerequisites
 
@@ -44,11 +47,11 @@ Same flow on the dev customer dashboard:
 
 SMS/MMS and other Connect routes use **`x-xlead-connect-api`**. If `sms_send` returns `Cannot POST /v1/sms/send`, the Connect base URL or key scope is wrong.
 
-### Development (optional)
+### Development MCP headers (`xlead-funnel-wawk-dev`)
 
 | Header | Dev value |
 |--------|-----------|
-| `url` | `https://mcp-dev2.clickcola.com/mcp` |
+| MCP `url` | `https://mcp-dev2.clickcola.com/mcp` |
 | `x-xlead-main-api` | `https://api-dev2.clickcola.com` |
 | `x-xlead-connect-api` | `https://connect-dev2.clickcola.com` |
 
