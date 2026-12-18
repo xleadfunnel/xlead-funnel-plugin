@@ -1,0 +1,21 @@
+{
+	"mcpServers": {
+		"xlead-funnel": {
+			"command": "npx",
+			"args": [
+				"-y",
+				"mcp-remote",
+				"https://mcp.xleadfunnel.com/mcp",
+				"--header",
+				"x-api-key:${XLEAD_MCP_API_KEY}",
+				"--header",
+				"x-xlead-main-api:https://api.main.xleadfunnel.com",
+				"--header",
+				"x-xlead-connect-api:https://api.connect.xleadfunnel.com"
+			],
+			"env": {
+				"XLEAD_MCP_API_KEY": ""
+			}
+		}
+	}
+}

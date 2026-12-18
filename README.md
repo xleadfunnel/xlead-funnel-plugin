@@ -1,17 +1,18 @@
 # X Lead Funnel — Cursor / Grok plugin
 
-Marketplace-facing plugin for [X Lead Funnel](https://www.xleadfunnel.com) MCP (`wawk-mcp` + Connect API). Private MCP server code stays in `confettidc/mcp-server-xlead-funnel-*`; this repo is the installable plugin only.
+Marketplace plugin for [X Lead Funnel](https://www.xleadfunnel.com) MCP (Connect API). Private `wawk-mcp` server and bootstrap live in **`confettidc/mcp-server-xlead-funnel-*`** — not in this repo.
 
 ## Structure
 
 | Path | Purpose |
 |------|---------|
 | `.cursor-plugin/plugin.json` | Plugin manifest |
-| `mcp.json` | Production MCP URL and non-secret headers |
-| `mcp.local.example.json` | Local override template (includes `x-api-key` placeholder) |
+| `mcp.json` | HTTP MCP URL + non-secret headers (no API key in repo) |
+| `mcp.local.example.json` | Copy for `type: http` with `x-api-key` |
+| `mcp.remote.example.json` | Copy for `mcp-remote` + `XLEAD_MCP_API_KEY` env |
 | `skills/` | Agent setup and usage skills |
 
-## Local install
+## Clone and local test
 
 ```bash
 git clone https://github.com/xleadfunnel/xlead-funnel-plugin.git
@@ -20,13 +21,29 @@ mkdir -p ~/.cursor/plugins/local
 ln -sfn "$(pwd)" ~/.cursor/plugins/local/xlead-funnel
 ```
 
-Reload Cursor. Configure your Connect API key per `skills/xlead-funnel-mcp-setup/SKILL.md`.
+Reload Cursor. Add your Connect **`x-api-key`** per `skills/xlead-funnel-mcp-setup/SKILL.md` (user MCP override or Marketplace setup when available).
 
-## Marketplace readiness
+## Git remotes (maintainers)
 
-- MCP endpoint must be reachable by Cursor/Grok (not IP-locked) for public listing.
-- Users authenticate with per-account **`x-api-key`** (Connect).
-- Submit via Cursor plugins / partner channel when ready.
+```bash
+git remote set-url origin https://github.com/xleadfunnel/xlead-funnel-plugin.git
+gh auth switch -u xleadfunnel
+git push origin main
+gh auth switch -u confettidc   # optional
+```
+
+## Marketplace checklist
+
+| Item | Status |
+|------|--------|
+| Plugin manifest + skills + `mcp.json` | Done |
+| Canonical repo `xleadfunnel/xlead-funnel-plugin` | Done |
+| MIT `LICENSE` + logo | Done |
+| **GitHub repo visibility = Public** | **You** — required for public listing |
+| **`x-api-key` via plugin setup / user MCP** | **Pending** — partner field or documented override |
+| **MCP ingress not IP-locked** (`mcp.xleadfunnel.com`) | **Infra** — nginx allowlist blocks arbitrary Cursor/Grok egress |
+| Cursor **plugins / partner** submission | **You** — affiliation / review |
+| Retire `confettidc/xlead-funnel-cursor-plugin` | Optional archive after verify |
 
 ## License
 
