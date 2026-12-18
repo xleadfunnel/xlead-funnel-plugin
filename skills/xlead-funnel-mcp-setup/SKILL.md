@@ -18,7 +18,7 @@ Keys are approved by X Lead ops after a dashboard application.
 2. Click **申請 API Key / 測試點數**
 3. Complete the form and submit
 4. Wait for the **approval email** with your API key (and test points if granted)
-5. Set the key on MCP as header **`x-api-key`** (never commit to git)
+5. **核准後依 README / setup skill 把 `x-api-key` 填進 MCP** — header **`x-api-key`** on HTTP MCP, or **`XLEAD_MCP_API_KEY`** for `mcp-remote` (see `mcp.local.example.json` / `mcp.remote.example.json`; never commit to git)
 
 ### Development MCP (`mcp-server-xlead-funnel-dev`)
 
