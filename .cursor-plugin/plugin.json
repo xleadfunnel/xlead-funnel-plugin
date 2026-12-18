@@ -29,7 +29,7 @@
 		"mcp",
 		"sms"
 	],
-	"logo": "./assets/logo.svg",
+	"logo": "./assets/logo.png",
 	"skills": "./skills/",
 	"mcpServers": "./mcp.json"
 }

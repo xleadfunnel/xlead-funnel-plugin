@@ -25,12 +25,25 @@ Reload Cursor. Add your Connect **`x-api-key`** per `skills/xlead-funnel-mcp-set
 
 ## Git remotes (maintainers)
 
+**HTTPS** (uses `gh` credential helper):
+
 ```bash
 git remote set-url origin https://github.com/xleadfunnel/xlead-funnel-plugin.git
 gh auth switch -u xleadfunnel
 git push origin main
 gh auth switch -u confettidc   # optional
 ```
+
+**SSH** (`~/.ssh/config` host `github.com-xleadfunnel` → `id_rsa`):
+
+```bash
+ssh-add --apple-use-keychain ~/.ssh/id_rsa
+ssh -T git@github.com-xleadfunnel
+git remote set-url origin git@github.com-xleadfunnel:xleadfunnel/xlead-funnel-plugin.git
+git push origin main
+```
+
+The same `id_rsa.pub` must be registered on the GitHub account that owns **xleadfunnel** org access.
 
 ## Marketplace checklist
 
@@ -43,7 +56,7 @@ gh auth switch -u confettidc   # optional
 | **`x-api-key` via plugin setup / user MCP** | **Pending** — partner field or documented override |
 | **MCP ingress not IP-locked** (`mcp.xleadfunnel.com`) | **Infra** — nginx allowlist blocks arbitrary Cursor/Grok egress |
 | Cursor **plugins / partner** submission | **You** — affiliation / review |
-| Retire `confettidc/xlead-funnel-cursor-plugin` | Optional archive after verify |
+| Retire `confettidc/xlead-funnel-cursor-plugin` | Done (archived) |
 
 ## License
 
