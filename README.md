@@ -14,7 +14,7 @@ Marketplace-facing plugin for [X Lead Funnel](https://www.xleadfunnel.com) MCP (
 ## Local install
 
 ```bash
-git clone git@github.com:xleadfunnel/xlead-funnel-cursor-plugin.git
+git clone git@github.com:confettidc/xlead-funnel-cursor-plugin.git
 cd xlead-funnel-cursor-plugin
 mkdir -p ~/.cursor/plugins/local
 ln -sfn "$(pwd)" ~/.cursor/plugins/local/xlead-funnel
