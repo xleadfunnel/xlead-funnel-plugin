@@ -8,7 +8,7 @@ description: >-
 
 # X Lead Funnel MCP
 
-Setup and auth: see **xlead-funnel-mcp-setup** first if tools are unavailable. New users must **apply** for `x-api-key` on the dashboard SMS page (**申請 API Key / 測試點數**), not generate keys locally.
+Setup and auth: see **xlead-funnel-mcp-setup** first if tools are unavailable. New users must **apply** for `x-api-key` on the dashboard SMS page (**申請 API Key / 測試點數**), not generate keys locally. **核准後依 README / setup skill 把 `x-api-key` 填進 MCP**。
 
 ## Tool groups
 
