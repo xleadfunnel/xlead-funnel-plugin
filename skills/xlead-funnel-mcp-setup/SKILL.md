@@ -8,9 +8,19 @@ description: >-
 
 # X Lead Funnel MCP — setup
 
+## Register (web only — not via MCP)
+
+Users must have an X Lead Funnel account before MCP can work. There is no signup API in this plugin.
+
+1. [https://xleadfunnel.com/signup](https://xleadfunnel.com/signup) — complete registration
+2. Log in to the dashboard
+3. Terms: [terms-of-service](https://xleadfunnel.com/terms-of-service) · Privacy: [privacy-policy](https://xleadfunnel.com/privacy-policy)
+
+If the user has no account, direct them to signup first — do not attempt to create an account through MCP tools.
+
 ## Obtain `x-api-key` (apply — not self-issued)
 
-Keys are approved by X Lead ops after a dashboard application.
+Keys are approved by X Lead ops after a dashboard application (requires a registered account).
 
 ### Production
 

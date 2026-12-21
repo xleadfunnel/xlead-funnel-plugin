@@ -29,14 +29,29 @@ ln -sfn "$(pwd)" ~/.cursor/plugins/local/xlead-funnel
 
 Reload Cursor → **Settings → Plugins** → enable **X Lead Funnel** → Reload again.
 
-## API key
+## Getting started
 
-1. Open [dashboard.xleadfunnel.com/sms](https://dashboard.xleadfunnel.com/sms).
-2. Click **申請 API Key / 測試點數** → submit the form.
-3. Wait for the **approval email** with your Connect API key.
-4. **核准後依 README / setup skill 把 `x-api-key` 填進 MCP** — see `skills/xlead-funnel-mcp-setup/SKILL.md`, `mcp.local.example.json`, or `mcp.remote.example.json`.
+### 1. Register an account
 
-## Configure MCP
+MCP does not create accounts. Sign up on the web first:
+
+1. Open [https://xleadfunnel.com/signup](https://xleadfunnel.com/signup)
+2. Complete registration and verify your email if prompted
+3. Log in to the customer dashboard
+
+By signing up you agree to the [Terms of Service](https://xleadfunnel.com/terms-of-service) and [Privacy Policy](https://xleadfunnel.com/privacy-policy).
+
+### 2. Apply for a Connect API key
+
+1. Open [dashboard.xleadfunnel.com/sms](https://dashboard.xleadfunnel.com/sms)
+2. Click **申請 API Key / 測試點數** → submit the form
+3. Wait for the **approval email** with your Connect API key
+
+### 3. Configure MCP
+
+**核准後依 README / setup skill 把 `x-api-key` 填進 MCP** — see `skills/xlead-funnel-mcp-setup/SKILL.md`, `mcp.local.example.json`, or `mcp.remote.example.json`.
+
+## MCP endpoint and headers
 
 Production endpoint: `https://mcp.xleadfunnel.com/mcp`
 
@@ -61,7 +76,7 @@ After Reload Window: run **`account_info`** on the X Lead MCP server. You should
 ### 0.1.1
 
 - Terms and privacy URLs in manifest
-- Dashboard API key application flow and MCP setup documentation
+- Signup, API key application, and MCP setup documentation
 
 ### 0.1.0
 
