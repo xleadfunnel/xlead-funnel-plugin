@@ -47,9 +47,13 @@ By signing up you agree to the [Terms of Service](https://xleadfunnel.com/terms-
 2. Click **申請 API Key / 測試點數** → submit the form
 3. Wait for the **approval email** with your Connect API key
 
-### 3. Configure MCP
+### 3. 設定 MCP
 
-**核准後依 README / setup skill 把 `x-api-key` 填進 MCP** — see `skills/xlead-funnel-mcp-setup/SKILL.md`, `mcp.local.example.json`, or `mcp.remote.example.json`.
+1. **核准後依 README / setup skill 把 `x-api-key` 填進 MCP**（HTTP header，或 `mcp-remote` 的 `XLEAD_MCP_API_KEY`）。
+2. 同時設定 `x-xlead-main-api`、`x-xlead-connect-api`（見下方表格或範例檔）。
+3. 完成後 **Reload Window**，在 MCP 設定中啟用 X Lead Funnel server。
+
+詳見 `skills/xlead-funnel-mcp-setup/SKILL.md`、`mcp.local.example.json`、`mcp.remote.example.json`。
 
 ## MCP endpoint and headers
 
