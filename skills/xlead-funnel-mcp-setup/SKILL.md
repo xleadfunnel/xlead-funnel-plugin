@@ -1,9 +1,10 @@
 ---
 name: xlead-funnel-mcp-setup
 description: >-
-  Configure and verify the X Lead Funnel Cursor plugin MCP connection (API key,
-  Main vs Connect API base URLs, dev vs prod). Use when MCP tools are missing,
-  sms_send hits the wrong host, or the user needs an API key for mcp.xleadfunnel.com.
+  Connect and verify the X Lead Funnel Cursor plugin MCP connection (OAuth
+  sign-in, send-permission approval, dev vs prod, legacy API key fallback).
+  Use when MCP tools are missing, authorization fails, or the user needs to
+  connect mcp.xleadfunnel.com.
 ---
 
 # X Lead Funnel MCP — setup
@@ -16,56 +17,33 @@ Users must have an X Lead Funnel account before MCP can work. There is no signup
 2. Log in to the dashboard
 3. Terms: [terms-of-service](https://xleadfunnel.com/terms-of-service) · Privacy: [privacy-policy](https://xleadfunnel.com/privacy-policy)
 
-If the user has no account, direct them to signup first — do not attempt to create an account through MCP tools.
+If the user has no account, direct them to signup first — do not attempt to create an account through MCP tools. AI credits included at sign-up are for AI features and cannot send SMS/MMS.
 
-## Obtain `x-api-key` (apply — not self-issued)
+## Connect with OAuth (default)
 
-Keys are approved by X Lead ops after a dashboard application (requires a registered account).
+No API key is needed. Do not ask the user to paste a key or token into chat or config.
 
-### Production
+1. Enable the **X Lead Funnel** MCP server in Cursor (**Settings → MCP**); Reload Window if prompted.
+2. Cursor opens the browser to the X Lead Funnel sign-in page (`dashboard.xleadfunnel.com`). The user logs in, chooses the account to connect, and reviews permissions.
+3. Advise approving only needed permissions: send permissions (`sms:send` / `mms:send` / `edm:send`) spend messaging points; `leads:delete` removes data. Read-only work needs only the read scopes.
+4. Back in Cursor, verify with `account_info` (see **Verify**).
 
-1. Open [https://dashboard.xleadfunnel.com/sms](https://dashboard.xleadfunnel.com/sms)
-2. Click **申請 API Key / 測試點數**
-3. Complete the form and submit
-4. Wait for the **approval email** with your API key (and test points if granted)
-5. **核准後依 README / setup skill 把 `x-api-key` 填進 MCP** — header **`x-api-key`** on HTTP MCP, or **`XLEAD_MCP_API_KEY`** for `mcp-remote` (see `mcp.local.example.json` / `mcp.remote.example.json`; never commit to git)
+Tokens are stored by the MCP client. Connected apps can be reviewed and revoked in the dashboard; revocation takes effect immediately. If tools later return an authorization error, reconnect the server in **Settings → MCP** and complete sign-in again.
 
-### Development MCP (`mcp-server-xlead-funnel-dev`)
+### Permissions and approval
 
-Use the **same approved key** from the production apply flow above.
+- Read scopes (`account:read`, `leads:read`, `forms:read`, `audiences:read`, `reports:read`) work right after sign-in.
+- **Send scopes require an approved Connect API application** for the account. If the user cannot grant send permissions, direct them to [https://dashboard.xleadfunnel.com/sms](https://dashboard.xleadfunnel.com/sms) → **申請 API Key / 測試點數**, submit the form, and wait for approval. There is no sandbox and approval timing cannot be promised. After approval, reconnect so send permissions are granted, and ensure messaging points are topped up on X Lead Funnel.
+
+## Development MCP
 
 | Item | Dev |
 |------|-----|
-| **Repo / workspace** | `mcp-server-xlead-funnel-dev` (Cursor: `mcp-server-xlead-funnel-dev-local`) |
-| **Mutagen session** | `mcp-server-xlead-funnel-dev` → inhouse-dev |
 | **MCP URL** | `https://mcp-dev2.clickcola.com/mcp` |
+| **Authorization server** | `https://crm-dev2.clickcola.com` |
 | **Cursor MCP server** | `xlead-funnel-wawk-dev` in `~/.cursor/mcp.json` |
 
-## Prerequisites
-
-1. An **approved Connect API key** (`x-api-key`) from the steps above.
-2. Network access to **`https://mcp.xleadfunnel.com/mcp`** (production MCP). Marketplace users need a **public** MCP endpoint; IP-restricted deployments require separate onboarding.
-3. Cursor **Reload Window** after changing MCP config.
-
-## Required HTTP headers
-
-| Header | Production value |
-|--------|------------------|
-| `x-api-key` | Your Connect API key (secret — never commit) |
-| `x-xlead-main-api` | `https://api.main.xleadfunnel.com` |
-| `x-xlead-connect-api` | `https://api.connect.xleadfunnel.com` |
-
-SMS/MMS and other Connect routes use **`x-xlead-connect-api`**. If `sms_send` returns `Cannot POST /v1/sms/send`, the Connect base URL or key scope is wrong.
-
-### Development MCP headers (`xlead-funnel-wawk-dev`)
-
-| Header | Dev value |
-|--------|-----------|
-| MCP `url` | `https://mcp-dev2.clickcola.com/mcp` |
-| `x-xlead-main-api` | `https://api-dev2.clickcola.com` |
-| `x-xlead-connect-api` | `https://connect-dev2.clickcola.com` |
-
-Copy `mcp.local.example.json` and merge `x-api-key` into your local test config. Do not commit keys.
+Dev uses the same OAuth flow against the dev authorization server; sign in with a dev account. Do not mix prod and dev servers in one config entry.
 
 ## Local plugin test (before Marketplace)
 
@@ -74,41 +52,39 @@ mkdir -p ~/.cursor/plugins/local
 ln -sfn "$PWD" ~/.cursor/plugins/local/xlead-funnel
 ```
 
-### Verification loop (step-by-step)
-
-1. **Cursor Settings → Plugins** → enable **X Lead Funnel** (local `0.1.x`).
+1. **Cursor Settings → Plugins** → enable **X Lead Funnel** (local `0.2.x`).
 2. **Reload Window** (required after symlink or manifest change).
-3. **Cursor Settings → MCP** → enable **`xlead-funnel-wawk-prod`** in **user** `~/.cursor/mcp.json` (recommended). If the workspace also defines prod MCP, **disable** the row tagged with `mcp-server-xlead-funnel-prod` to avoid an empty key. Plugin server **`xlead-funnel`** is optional until Marketplace install.
-4. Set **`x-api-key`** (and Main/Connect headers for plugin HTTP mode):
-   - Plugin path: copy `mcp.local.example.json` fields into MCP header overrides for **`xlead-funnel`**.
-   - Prod workspace: copy `mcp-server-xlead-funnel-prod/mcp.cursor.example.json` → `.cursor/mcp.json` and set `XLEAD_MCP_API_KEY` locally (never commit).
-   - Dev workspace (`mcp-server-xlead-funnel-dev-local`): copy `mcp-server-xlead-funnel-dev/mcp.cursor.example.json` → `.cursor/mcp.json` with your approved key.
-5. In agent chat: `GetDynamicTools` on namespace `user-xlead-funnel` or `user-xlead-funnel-wawk-prod` / `user-xlead-funnel-wawk-dev`.
-6. Call **`account_info`**; expect account JSON, not `Missing required x-api-key` or `403`.
-
-Private GitHub repo is fine for local plugin; **public repo** is only needed for Marketplace install from GitHub.
+3. **Cursor Settings → MCP** → enable **`xlead-funnel`** and complete browser sign-in. If a workspace or user config also defines the same server, enable only one entry to avoid confusion.
+4. In agent chat: `GetDynamicTools` on namespace `user-xlead-funnel`.
+5. Call **`account_info`**; expect account JSON.
 
 ## Verify
 
-1. `GetDynamicTools` on namespace that exposes `xlead-funnel` tools (e.g. `leads_list`, `account_info`).
-2. Call `account_info` with no args; expect account JSON, not `Missing required x-api-key`.
+1. `GetDynamicTools` on the namespace that exposes `xlead-funnel` tools (e.g. `leads_list`, `account_info`).
+2. Call `account_info` with no args; expect account JSON, not an authorization error.
+
+## Legacy API key fallback
+
+Existing users with an approved Connect API key may keep using the `x-api-key` header (`mcp.local.example.json`) or `XLEAD_MCP_API_KEY` with `mcp-remote` (`mcp.remote.example.json`), including the Main/Connect routing headers in those examples. Never commit keys or paste them into public issues or chat. New users should use OAuth above.
 
 ## Privacy and legal
 
 - [Terms of Service](https://xleadfunnel.com/terms-of-service)
 - [Privacy Policy](https://xleadfunnel.com/privacy-policy)
-- MCP calls go to X Lead Funnel APIs using the user's **`x-api-key`**; keys and Cursor config stay on the user's machine unless they opt into cloud features that send data elsewhere.
+- MCP calls go to X Lead Funnel APIs under the user's authorized account; OAuth tokens stay in the MCP client's credential storage unless the user opts into cloud features that send data elsewhere.
 
 ## Errors
 
 | Symptom | Fix |
 |---------|-----|
-| Missing `x-api-key` | Apply via dashboard SMS page (see **Obtain x-api-key**); then set MCP HTTP header |
-| `Cannot POST /v1/sms/send` | Set `x-xlead-connect-api` to Connect host, not Main |
-| Connection timeout / 403 | MCP host may be IP-restricted; use approved egress or public MCP ingress |
-| Tools not listed | Reload Window; confirm plugin symlink or Marketplace install |
+| Sign-in window does not open | Reload Window; re-enable the server in **Settings → MCP**; check the server URL is `https://mcp.xleadfunnel.com/mcp` with no leftover API-key headers |
+| Authorization error after connecting | Reconnect and complete browser sign-in again; check the correct account was chosen |
+| Send permission cannot be granted | Account not yet approved for Connect API — apply via dashboard SMS page (see **Permissions and approval**) |
+| `sms_send` fails on points | Top up messaging points on X Lead Funnel; AI credits cannot send SMS |
+| Tools not listed | Reload Window; confirm plugin symlink or Marketplace install; enable only one server entry |
+| Connection timeout / 403 | Check network access to `mcp.xleadfunnel.com`; retry from a network without restrictive proxy rules |
 
 ## Security
 
-- Never commit API keys or paste them into public issues.
-- Keys grant access to the linked X Lead account; rotate if leaked.
+- Never commit API keys or tokens, or paste them into public issues or chat.
+- Approve only the scopes needed; revoke connected apps in the dashboard when no longer used.

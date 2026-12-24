@@ -8,7 +8,7 @@ description: >-
 
 # X Lead Funnel MCP
 
-Setup and auth: see **xlead-funnel-mcp-setup** first if tools are unavailable. New users: [signup](https://xleadfunnel.com/signup) → dashboard SMS **申請 API Key / 測試點數** → **核准後依 README / setup skill 把 `x-api-key` 填進 MCP**。MCP cannot register accounts.
+Setup and auth: see **xlead-funnel-mcp-setup** first if tools are unavailable. New users: [signup](https://xleadfunnel.com/signup) → connect the MCP server and sign in with OAuth in the browser (no API key to paste). Sending SMS/MMS/email additionally requires an approved Connect API application (dashboard SMS **申請 API Key / 測試點數**) and messaging points. MCP cannot register accounts.
 
 ## Tool groups
 
@@ -29,7 +29,7 @@ Setup and auth: see **xlead-funnel-mcp-setup** first if tools are unavailable. N
 
 - Hong Kong SMS requires a valid **`sender`** (registered sender ID).
 - Prefer **`send_also_ofca_registers`** when the plugin supports it (dev deduct / test numbers).
-- Always route through Connect: header **`x-xlead-connect-api`** must be the Connect base URL.
+- Sending requires the matching send scope (`sms:send` / `mms:send` / `edm:send`), an approved Connect API application, and enough messaging points. If a send tool returns a permission error, direct the user to the setup skill's approval steps instead of retrying.
 
 ## Workflow
 
